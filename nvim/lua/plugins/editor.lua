@@ -6,17 +6,17 @@ return {
     opts = {
       preset = "helix",
       spec = {
-        { "<leader>h", group = "harpoon" },
-        { "<leader>b", group = "buffers" },
-        { "<leader>c", group = "code" },
-        { "<leader>C", group = "crates" },
-        { "<leader>f", group = "find" },
-        { "<leader>q", group = "quit/session" },
-        { "<leader>w", group = "windows" },
-        { "<leader>x", group = "diagnostics" },
-        { "<leader>g", group = "git" },
-        { "<leader>s", group = "search" },
-        { "<leader>u", group = "ui" },
+        { "<leader>h",  group = "harpoon" },
+        { "<leader>b",  group = "buffers" },
+        { "<leader>c",  group = "code" },
+        { "<leader>C",  group = "crates" },
+        { "<leader>f",  group = "find" },
+        { "<leader>q",  group = "quit/session" },
+        { "<leader>w",  group = "windows" },
+        { "<leader>x",  group = "diagnostics" },
+        { "<leader>g",  group = "git" },
+        { "<leader>s",  group = "search" },
+        { "<leader>u",  group = "ui" },
         { "<leader>sn", group = "noice" },
       },
     },
@@ -67,7 +67,7 @@ return {
     opts = {},
     keys = {
       { "gcc", desc = "Comment line" },
-      { "gc", mode = { "n", "v" }, desc = "Comment" },
+      { "gc",  mode = { "n", "v" },  desc = "Comment" },
     },
   },
   {
@@ -85,14 +85,10 @@ return {
     },
     opts = {
       notify_on_error = false,
-      format_on_save = function(bufnr)
-        local ignore = { c = true, cpp = true } -- clangd handles C/C++
-        if ignore[vim.bo[bufnr].filetype] then
-          return nil
-        end
-        return { timeout_ms = 1000, lsp_format = "fallback" }
-      end,
+      format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
       formatters_by_ft = {
+        c = { "clang_format" },
+        cpp = { "clang_format" },
         lua = { "stylua" },
         python = { "ruff_format" },
         rust = { "rustfmt" },

@@ -12,7 +12,7 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     dependencies = { "mason-org/mason.nvim" },
     opts = {
-      ensure_installed = { "lua_ls", "pyright", "rust_analyzer", "clangd", "gopls" },
+      ensure_installed = { "lua_ls", "pyright", "rust_analyzer", "clangd", },
       automatic_installation = true,
     },
   },
